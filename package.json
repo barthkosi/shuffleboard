@@ -1,0 +1,13 @@
+{
+  "name": "shuffleboard",
+  "version": "1.0.0",
+  "description": "Generate randomized single- and double-column board layouts",
+  "main": "watch.js",
+  "scripts": {
+    "dev": "node watch.js",
+    "watch": "node watch.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

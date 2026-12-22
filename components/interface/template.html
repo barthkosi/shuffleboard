@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <title>Prototype Template</title>
+    <script>
+      (() => {
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const applyTheme = (dark) => {
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#1d1d1d" : "#f6f6f6");
+        };
+        applyTheme(mq.matches);
+        mq.addEventListener("change", (e) => applyTheme(e.matches));
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="components.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Stage + Floating Toolbar -->
+      <main class="stage-area" aria-label="Prototype stage">
+        <div class="stage-card" id="stage">
+          <!-- Render prototype canvas / SVG / interactive preview here -->
+        </div>
+
+        <div class="stage-toolbar-wrap">
+          <div class="stage-toolbar" role="toolbar" aria-label="Stage actions">
+            <button type="button" class="if-btn if-btn-plain if-btn-sm" id="tb-reset" title="Reset"></button>
+            <button type="button" class="if-btn if-btn-primary if-btn-sm" id="tb-action">Action</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar" aria-label="Controls sidebar">
+        <div class="panel-tabs" id="panel-tabs" role="tablist">
+          <button type="button" class="panel-tab" role="tab" data-tab="controls" aria-selected="true">Controls</button>
+          <button type="button" class="panel-tab" role="tab" data-tab="presets" aria-selected="false">Presets</button>
+          <div class="panel-tab-indicator" aria-hidden="true"></div>
+        </div>
+
+        <div class="sidebar-body">
+          <div class="tab-pane" id="pane-controls" role="tabpanel"></div>
+          <div class="tab-pane" id="pane-presets" role="tabpanel" hidden></div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="components.js"></script>
+    <script>
+      document.getElementById("tb-reset").innerHTML = IF.ICONS.reset;
+
+      IF.initTabs(
+        document.getElementById("panel-tabs"),
+        {
+          controls: document.getElementById("pane-controls"),
+          presets: document.getElementById("pane-presets"),
+        },
+        "controls"
+      );
+
+      // Example section using IF components
+      const sec = IF.createSection({ title: "Parameters", defaultOpen: true });
+      sec.body.append(
+        IF.createSlider({ title: "Scale", value: 1, min: 0.5, max: 2, step: 0.05, onInput: () => {} }).el,
+        IF.createInput({ title: "Offset", value: 0, min: -100, max: 100, step: 1, onInput: () => {} }).el,
+        IF.createSelect({ title: "Grid", checked: true, onChange: () => {} }).el,
+        IF.createDropdown({
+          title: "Mode",
+          value: "default",
+          options: [{ value: "default", label: "Default" }, { value: "alt", label: "Alternate" }],
+          onChange: () => {},
+        }).el,
+        IF.createSwap({ title: "Accent", value: "#068bee", onInput: () => {} }).el
+      );
+      document.getElementById("pane-controls").appendChild(sec.el);
+    </script>
+  </body>
+</html>

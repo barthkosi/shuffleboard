@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <title>Shuffleboard</title>
+    <meta name="description" content="Generate randomized single- and double-column board layouts with strict stacking and aspect ratio rules." />
+    <meta name="application-name" content="Shuffleboard" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shuffleboard" />
+    <meta property="og:description" content="Generate randomized single- and double-column board layouts with strict stacking and aspect ratio rules." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Shuffleboard" />
+    <meta name="twitter:description" content="Generate randomized single- and double-column board layouts with strict stacking and aspect ratio rules." />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <script>
+      (() => {
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+        const applyTheme = (dark) => {
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#1d1d1d" : "#f6f6f6");
+        };
+        applyTheme(mq.matches);
+        mq.addEventListener("change", (e) => applyTheme(e.matches));
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="./components/interface/components.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="blr-app">
+      <h1 class="sr-only">Shuffleboard</h1>
+
+      <!-- Stage + Floating Toolbar -->
+      <main class="stage-area" aria-label="Board layout stage">
+        <div class="stage-card blr-stage-card" id="stage">
+          <div class="blr-viewport" id="blr-viewport">
+            <div class="blr-stack" id="blr-stack" role="list" aria-label="Generated board rows"></div>
+          </div>
+
+          <div class="blr-toast" id="blr-toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="stage-toolbar-wrap" id="stage-toolbar-wrap">
+          <div class="export-popover" id="export-popover" hidden>
+            <button type="button" class="popover-item" id="exp-download-svg">
+              <span class="popover-item-left" data-icon="download">Download SVG</span>
+              <span class="popover-meta">1200w</span>
+            </button>
+            <button type="button" class="popover-item" id="exp-copy-svg">
+              <span class="popover-item-left" data-icon="copy">Copy SVG</span>
+              <span class="popover-meta">Figma</span>
+            </button>
+            <button type="button" class="popover-item" id="exp-copy-json">
+              <span class="popover-item-left" data-icon="copy">Copy JSON</span>
+              <span class="popover-meta">Spec</span>
+            </button>
+            <button type="button" class="popover-item" id="exp-copy-text">
+              <span class="popover-item-left" data-icon="copy">Copy Diagram</span>
+              <span class="popover-meta">Text</span>
+            </button>
+          </div>
+
+          <div class="stage-toolbar" role="toolbar" aria-label="Stage actions">
+            <button type="button" class="if-btn if-btn-plain if-btn-sm" id="tb-undo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)"></button>
+            <button type="button" class="if-btn if-btn-plain if-btn-sm" id="tb-redo" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)"></button>
+
+            <span class="toolbar-divider" aria-hidden="true"></span>
+
+            <button type="button" class="if-btn if-btn-primary if-btn-sm blr-generate-btn" id="tb-generate" title="Generate new layout (Space / R)">
+              <span id="tb-generate-icon"></span>
+              <span>Generate</span>
+            </button>
+
+            <button type="button" class="if-btn if-btn-secondary if-btn-sm" id="tb-export-toggle" aria-expanded="false" aria-haspopup="menu" title="Export layout">
+              <span id="tb-export-icon"></span>
+              <span class="blr-export-text">Export</span>
+              <span class="blr-export-caret" id="tb-export-caret"></span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar" aria-label="Randomizer controls sidebar">
+        <div class="panel-tabs" id="panel-tabs" role="tablist" aria-label="Sidebar tabs">
+          <button type="button" class="panel-tab" role="tab" data-tab="controls" aria-selected="true">Controls</button>
+          <button type="button" class="panel-tab" role="tab" data-tab="structure" aria-selected="false">
+            Structure <span class="panel-tab-count" id="tab-row-count"></span>
+          </button>
+          <div class="panel-tab-indicator" aria-hidden="true"></div>
+        </div>
+
+        <div class="sidebar-body" id="sidebar-body">
+          <div class="tab-pane" id="pane-controls" role="tabpanel"></div>
+          <div class="tab-pane" id="pane-structure" role="tabpanel" hidden></div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="./components/interface/components.js"></script>
+    <script src="./randomizer.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
