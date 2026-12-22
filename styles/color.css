@@ -11,8 +11,8 @@
     that used to paint html/body). iOS 26 Safari tints the status bar and
     toolbar from html/body background-color and ignores both theme-color
     and background-image, so this has to be the color the page actually
-    shows. Tool pages keep their theme-color meta in sync for older Safari.
-    Light #f6f6f6, dark #1d1d1d.
+    shows. iOS 15–18 still read theme-color. Both paths must follow a live
+    prefers-color-scheme switch. Light #f6f6f6, dark #1d1d1d.
   */
   --background-canvas: #f6f6f6;
 
@@ -49,6 +49,23 @@
   --border-subtle: rgba(20, 20, 20, 0.04);
   --border-default: rgba(20, 20, 20, 0.08);
   --border-strong: rgba(20, 20, 20, 0.12);
+}
+
+/*
+  Drive canvas and color-scheme from the OS setting as well as data-theme.
+  Safari 26 re-samples html/body when prefers-color-scheme changes; a
+  data-theme-only switch can leave the bars on the previous tint.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background-canvas: #1d1d1d;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background-canvas: #f6f6f6;
 }
 
 [data-theme="dark"] {
